@@ -22,13 +22,13 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Syne',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;justify-content:center;padding:30px 16px;background-image:radial-gradient(ellipse at 20% 10%,rgba(88,101,242,.12) 0%,transparent 50%),radial-gradient(ellipse at 80% 90%,rgba(114,137,218,.08) 0%,transparent 50%)}
-.wrap{width:100%;max-width:860px}
+.wrap{width:100%;max-width:900px}
 .logo-row{display:flex;align-items:center;gap:14px;margin-bottom:36px}
 .logo-icon{width:48px;height:48px;background:var(--accent);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;box-shadow:0 0 24px rgba(88,101,242,.4)}
 .logo-text h1{font-size:22px;font-weight:800;letter-spacing:-.5px}
 .logo-text p{font-size:12px;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-top:2px}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px;margin-bottom:20px}
-.card-title{font-size:18px;font-weight:700;margin-bottom:6px}
+.card-title{font-size:20px;font-weight:800;margin-bottom:6px}
 .card-sub{font-size:13px;color:var(--muted);margin-bottom:22px;line-height:1.5}
 .warn{background:rgba(254,231,92,.07);border:1px solid rgba(254,231,92,.25);border-radius:var(--radius);padding:14px 16px;font-size:12.5px;color:#cfc37a;line-height:1.6;margin-bottom:22px;font-family:'JetBrains Mono',monospace}
 .warn strong{color:var(--yellow)}
@@ -41,31 +41,36 @@ input:focus{border-color:var(--accent)}
 .btn-primary:disabled{opacity:.45;cursor:not-allowed}
 .btn-secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
 .btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
-.btn-green{background:rgba(87,242,135,.12);color:var(--green);border:1px solid rgba(87,242,135,.25)}
-.btn-green:hover{background:rgba(87,242,135,.2)}
 .btn-sm{padding:8px 14px;font-size:12px}
 .error{color:var(--red);font-size:13px;margin-top:10px;font-family:'JetBrains Mono',monospace}
 .hidden{display:none!important}
 
-/* Servers */
-.servers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:20px;max-height:420px;overflow-y:auto;padding-right:4px}
+/* ── Servers grid ── */
+.servers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-bottom:24px;max-height:500px;overflow-y:auto;padding-right:6px}
 .servers-grid::-webkit-scrollbar{width:4px}
-.servers-grid::-webkit-scrollbar-track{background:var(--surface2)}
+.servers-grid::-webkit-scrollbar-track{background:transparent}
 .servers-grid::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
-.server-card{background:var(--surface2);border:2px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;transition:all .2s}
-.server-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.3)}
-.server-card.selected{border-color:var(--accent);background:rgba(88,101,242,.08)}
-.server-banner{width:100%;height:90px;background:linear-gradient(135deg,#2a2d3e,#1c1f2e);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:rgba(255,255,255,.15);overflow:hidden;position:relative}
-.server-banner img{width:100%;height:100%;object-fit:cover;object-position:center;position:absolute;top:0;left:0}
-.server-banner .fallback-letter{position:relative;z-index:1}
-.server-info{padding:10px 12px}
-.server-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.server-badge{font-size:10px;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-top:3px}
+.server-card{background:var(--surface2);border:2px solid var(--border);border-radius:14px;overflow:hidden;cursor:pointer;transition:all .2s}
+.server-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 10px 28px rgba(0,0,0,.4)}
+.server-card.selected{border-color:var(--accent);box-shadow:0 0 0 3px rgba(88,101,242,.25)}
+.server-banner{width:100%;height:110px;background:linear-gradient(135deg,#2a2d3e,#1c1f2e);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.server-banner img{width:100%;height:100%;object-fit:cover;object-position:center;position:absolute;top:0;left:0;display:block}
+.server-banner .fallback-letter{position:relative;z-index:1;font-size:36px;font-weight:900;color:rgba(255,255,255,.18);font-family:'Syne',sans-serif}
+.server-info{padding:12px 14px}
+.server-name{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
+.server-badge{font-size:10px;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-top:4px}
+.badge-owner{color:#f0b132}
 
-/* Channels panel */
+/* ── Origin preview bar ── */
+.selected-preview{display:flex;align-items:center;gap:12px;background:rgba(88,101,242,.1);border:1px solid rgba(88,101,242,.3);border-radius:10px;padding:10px 14px;margin-bottom:18px}
+.preview-img{width:38px;height:38px;border-radius:8px;object-fit:cover;background:var(--surface2);flex-shrink:0}
+.preview-name{font-size:14px;font-weight:700}
+.preview-sub{font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-top:2px}
+
+/* ── Channels panel ── */
 .channels-panel{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 @media(max-width:680px){.channels-panel{grid-template-columns:1fr}}
-.panel-box{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:18px;flex:1}
+.panel-box{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:18px}
 .panel-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
 .panel-title{font-size:13px;font-weight:700;display:flex;align-items:center;gap:7px}
 .panel-title .dot{width:8px;height:8px;border-radius:50%}
@@ -86,18 +91,11 @@ input:focus{border-color:var(--accent)}
 .ch-icon{font-size:13px;opacity:.6;flex-shrink:0}
 .ch-name{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ch-type{font-size:10px;font-family:'JetBrains Mono',monospace;background:var(--border);border-radius:4px;padding:1px 5px;color:var(--muted);flex-shrink:0}
-.empty-state{text-align:center;padding:30px;color:var(--muted);font-size:13px}
 
-/* Summary */
+/* ── Progress ── */
 .summary-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
 .stat-chip{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:8px 14px;font-size:12px;font-family:'JetBrains Mono',monospace;color:var(--muted);display:flex;align-items:center;gap:6px}
 .stat-chip .val{color:var(--text);font-weight:700}
-
-/* Destination */
-.dest-row{display:flex;gap:10px}
-.dest-row input{flex:1}
-
-/* Progress */
 .progress-wrap{margin-top:14px}
 .progress-label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px;font-family:'JetBrains Mono',monospace}
 .progress-bar-bg{background:var(--surface2);border-radius:6px;height:8px;overflow:hidden;border:1px solid var(--border)}
@@ -110,20 +108,20 @@ input:focus{border-color:var(--accent)}
 .log-info{color:var(--muted)}
 .log-warn{color:var(--yellow)}
 
-/* Step nav */
-.steps-row{display:flex;align-items:center;gap:0;margin-bottom:28px}
-.step-dot{width:28px;height:28px;border-radius:50%;background:var(--surface2);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--muted);flex-shrink:0;transition:all .3s}
-.step-dot.active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 0 14px rgba(88,101,242,.4)}
+/* ── Steps ── */
+.steps-row{display:flex;align-items:center;margin-bottom:28px}
+.step-dot{width:30px;height:30px;border-radius:50%;background:var(--surface2);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--muted);flex-shrink:0;transition:all .3s}
+.step-dot.active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 0 16px rgba(88,101,242,.5)}
 .step-dot.done{background:rgba(87,242,135,.15);border-color:var(--green);color:var(--green)}
 .step-line{flex:1;height:2px;background:var(--border);transition:background .3s}
 .step-line.done{background:var(--green)}
 .btn-row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
 
-/* Result overlay */
-.result-box{background:rgba(87,242,135,.07);border:1px solid rgba(87,242,135,.25);border-radius:12px;padding:22px;text-align:center}
-.result-icon{font-size:42px;margin-bottom:10px}
-.result-title{font-size:20px;font-weight:800;color:var(--green);margin-bottom:6px}
-.result-sub{font-size:13px;color:var(--muted);line-height:1.6}
+/* ── Result ── */
+.result-box{background:rgba(87,242,135,.07);border:1px solid rgba(87,242,135,.25);border-radius:12px;padding:28px;text-align:center}
+.result-icon{font-size:48px;margin-bottom:12px}
+.result-title{font-size:22px;font-weight:800;color:var(--green);margin-bottom:8px}
+.result-sub{font-size:13px;color:var(--muted);line-height:1.7}
 </style>
 </head>
 <body>
@@ -137,8 +135,8 @@ input:focus{border-color:var(--accent)}
     </div>
   </div>
 
-  <!-- Steps indicator -->
-  <div class="steps-row" id="steps-row">
+  <!-- Steps (5) -->
+  <div class="steps-row">
     <div class="step-dot active" id="sdot-1">1</div>
     <div class="step-line" id="sline-1"></div>
     <div class="step-dot" id="sdot-2">2</div>
@@ -146,6 +144,8 @@ input:focus{border-color:var(--accent)}
     <div class="step-dot" id="sdot-3">3</div>
     <div class="step-line" id="sline-3"></div>
     <div class="step-dot" id="sdot-4">4</div>
+    <div class="step-line" id="sline-4"></div>
+    <div class="step-dot" id="sdot-5">5</div>
   </div>
 
   <!-- PASO 1: Token -->
@@ -158,33 +158,48 @@ input:focus{border-color:var(--accent)}
       <input type="password" id="inp-token" placeholder="Pega tu token aquí..." autocomplete="off">
       <div id="err-1" class="error"></div>
       <div class="btn-row">
-        <button class="btn btn-primary" onclick="step1Submit()">Continuar →</button>
+        <button class="btn btn-primary" id="btn-step1" onclick="step1Submit()">Continuar →</button>
       </div>
     </div>
   </div>
 
-  <!-- PASO 2: Seleccionar servidores -->
+  <!-- PASO 2: Servidor origen -->
   <div id="step-2" class="hidden">
     <div class="card">
       <div class="card-title">Servidor origen</div>
       <div class="card-sub">Selecciona el servidor del que quieres copiar los canales</div>
       <div id="origin-grid" class="servers-grid"></div>
-      <div id="err-2a" class="error"></div>
-    </div>
-    <div class="card">
-      <div class="card-title">Servidor destino</div>
-      <div class="card-sub">Selecciona el servidor donde se crearán los canales (necesitas permisos de gestión)</div>
-      <div id="dest-grid" class="servers-grid"></div>
-      <div id="err-2b" class="error"></div>
+      <div id="err-2" class="error"></div>
       <div class="btn-row">
         <button class="btn btn-secondary" onclick="gotoStep(1)">← Atrás</button>
-        <button class="btn btn-primary" style="flex:1" onclick="step2Submit()">Continuar →</button>
+        <button class="btn btn-primary" style="flex:1" id="btn-step2" onclick="step2Submit()">Continuar →</button>
       </div>
     </div>
   </div>
 
-  <!-- PASO 3: Seleccionar canales -->
+  <!-- PASO 3: Servidor destino -->
   <div id="step-3" class="hidden">
+    <div class="card">
+      <div class="card-title">Servidor destino</div>
+      <div class="card-sub">Selecciona el servidor donde se crearán los canales (necesitas permisos de gestión)</div>
+      <div id="origin-preview" class="selected-preview hidden">
+        <img id="origin-preview-img" class="preview-img" src="" alt="">
+        <div>
+          <div id="origin-preview-name" class="preview-name"></div>
+          <div class="preview-sub">Servidor origen seleccionado ✓</div>
+        </div>
+      </div>
+      <div id="dest-grid" class="servers-grid"></div>
+      <div id="err-3" class="error"></div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="gotoStep(2)">← Atrás</button>
+        <button class="btn btn-primary" style="flex:1" id="btn-step3" onclick="step3Submit()">Continuar →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASO 4: Canales -->
+  <div id="step-4" class="hidden">
     <div class="card">
       <div class="card-title">Selecciona canales a copiar</div>
       <div class="card-sub">Elige las categorías y canales del servidor origen que deseas replicar</div>
@@ -228,21 +243,21 @@ input:focus{border-color:var(--accent)}
             <div style="border-top:1px solid var(--border);padding-top:14px">
               <label>Delay entre peticiones (ms)</label>
               <input type="text" id="opt-delay" value="600" style="font-family:'JetBrains Mono',monospace">
-              <div style="font-size:11px;color:var(--muted);margin-top:6px">Recomendado: 500-1000ms para evitar rate limits</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:6px">Recomendado: 500–1000ms para evitar rate limits</div>
             </div>
           </div>
         </div>
       </div>
-      <div id="err-3" class="error"></div>
+      <div id="err-4" class="error"></div>
       <div class="btn-row">
-        <button class="btn btn-secondary" onclick="gotoStep(2)">← Atrás</button>
-        <button class="btn btn-primary" style="flex:1" onclick="step3Submit()">Iniciar copia →</button>
+        <button class="btn btn-secondary" onclick="gotoStep(3)">← Atrás</button>
+        <button class="btn btn-primary" style="flex:1" onclick="step4Submit()">Iniciar copia →</button>
       </div>
     </div>
   </div>
 
-  <!-- PASO 4: Progreso y resultado -->
-  <div id="step-4" class="hidden">
+  <!-- PASO 5: Progreso -->
+  <div id="step-5" class="hidden">
     <div class="card" id="progress-card">
       <div class="card-title">Copiando canales...</div>
       <div class="card-sub" id="progress-sub">Preparando operación</div>
@@ -260,7 +275,7 @@ input:focus{border-color:var(--accent)}
       <div class="result-box">
         <div class="result-icon">🎉</div>
         <div class="result-title">¡Copia completada!</div>
-        <div class="result-sub" id="result-sub">Los canales fueron creados exitosamente en el servidor destino.</div>
+        <div class="result-sub" id="result-sub"></div>
       </div>
       <div class="btn-row" style="margin-top:16px">
         <button class="btn btn-secondary" onclick="restart()">Nueva copia</button>
@@ -269,11 +284,7 @@ input:focus{border-color:var(--accent)}
   </div>
 
 </div>
-
 <script>
-// ──────────────────────────────────────────────
-// STATE
-// ──────────────────────────────────────────────
 let token = '';
 let allGuilds = [];
 let originId = null;
@@ -281,454 +292,342 @@ let destId = null;
 let originChannels = [];
 let selectedIds = new Set();
 
-// ──────────────────────────────────────────────
-// HELPERS
-// ──────────────────────────────────────────────
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function apiFetch(path, opts = {}) {
-  const res = await fetch('https://discord.com/api/v10' + path, {
+  return fetch('https://discord.com/api/v10' + path, {
     ...opts,
-    headers: {
-      'Authorization': token,
-      'Content-Type': 'application/json',
-      ...(opts.headers || {})
-    }
+    headers: { 'Authorization': token, 'Content-Type': 'application/json', ...(opts.headers || {}) }
   });
-  return res;
 }
 
 function log(msg, type = 'info') {
   const box = document.getElementById('log-box');
   const line = document.createElement('div');
   line.className = 'log-' + type;
-  const t = new Date().toLocaleTimeString('es', { hour12: false });
-  line.textContent = `[${t}] ${msg}`;
+  line.textContent = `[${new Date().toLocaleTimeString('es',{hour12:false})}] ${msg}`;
   box.appendChild(line);
   box.scrollTop = box.scrollHeight;
 }
 
 function setProgress(done, total, label) {
-  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+  const pct = total > 0 ? Math.round((done/total)*100) : 0;
   document.getElementById('prog-fill').style.width = pct + '%';
   document.getElementById('prog-pct').textContent = pct + '%';
-  document.getElementById('prog-label').textContent = label || `${done} / ${total}`;
+  document.getElementById('prog-label').textContent = label || `${done}/${total}`;
 }
 
 function gotoStep(n) {
-  [1, 2, 3, 4].forEach(i => {
-    document.getElementById('step-' + i).classList.add('hidden');
-    const dot = document.getElementById('sdot-' + i);
-    if (i < n) { dot.className = 'step-dot done'; dot.textContent = '✓'; }
-    else if (i === n) { dot.className = 'step-dot active'; dot.textContent = i; }
-    else { dot.className = 'step-dot'; dot.textContent = i; }
-    if (i < 4) document.getElementById('sline-' + i).className = 'step-line' + (i < n ? ' done' : '');
-  });
-  document.getElementById('step-' + n).classList.remove('hidden');
+  for (let i = 1; i <= 5; i++) {
+    document.getElementById('step-'+i).classList.add('hidden');
+    const dot = document.getElementById('sdot-'+i);
+    if (i < n) { dot.className='step-dot done'; dot.textContent='✓'; }
+    else if (i === n) { dot.className='step-dot active'; dot.textContent=i; }
+    else { dot.className='step-dot'; dot.textContent=i; }
+    if (i < 5) document.getElementById('sline-'+i).className='step-line'+(i<n?' done':'');
+  }
+  document.getElementById('step-'+n).classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 
-const CHANNEL_TYPES = {
-  0: { icon: '#', label: 'texto' },
-  2: { icon: '🔊', label: 'voz' },
-  4: { icon: '📁', label: 'categoría' },
-  5: { icon: '📢', label: 'anuncios' },
-  10: { icon: '🧵', label: 'hilo-anuncio' },
-  11: { icon: '🧵', label: 'hilo-público' },
-  12: { icon: '🧵', label: 'hilo-privado' },
-  13: { icon: '🎤', label: 'stage' },
-  15: { icon: '📋', label: 'foro' },
-  16: { icon: '🗂', label: 'media' }
+function buildServerCard(g, role) {
+  const card = document.createElement('div');
+  card.className = 'server-card';
+  card.dataset.id = g.id;
+  const banner = document.createElement('div');
+  banner.className = 'server-banner';
+  if (g.icon) {
+    const img = document.createElement('img');
+    img.src = `https://cdn.discordapp.com/icons/${g.id}/${g.icon}.png?size=256`;
+    img.alt = g.name;
+    img.loading = 'lazy';
+    banner.appendChild(img);
+  } else {
+    const letter = document.createElement('span');
+    letter.className = 'fallback-letter';
+    letter.textContent = g.name.charAt(0).toUpperCase();
+    banner.appendChild(letter);
+  }
+  const info = document.createElement('div');
+  info.className = 'server-info';
+  info.innerHTML = `<div class="server-name">${g.name}</div><div class="server-badge">${g.owner?'<span class="badge-owner">👑 owner</span>':'miembro'}</div>`;
+  card.appendChild(banner);
+  card.appendChild(info);
+  card.onclick = () => selectServer(role, g, card);
+  return card;
+}
+
+const CH = {
+  0:{icon:'#',label:'texto'}, 2:{icon:'🔊',label:'voz'}, 4:{icon:'📁',label:'categoría'},
+  5:{icon:'📢',label:'anuncios'}, 10:{icon:'🧵',label:'hilo'}, 11:{icon:'🧵',label:'hilo'},
+  12:{icon:'🧵',label:'hilo'}, 13:{icon:'🎤',label:'stage'}, 15:{icon:'📋',label:'foro'}, 16:{icon:'🗂',label:'media'}
 };
 
-// ──────────────────────────────────────────────
-// STEP 1 — Token
-// ──────────────────────────────────────────────
+// ── PASO 1 ──
 async function step1Submit() {
   const t = document.getElementById('inp-token').value.trim();
-  if (!t) { document.getElementById('err-1').textContent = 'Ingresa un token válido'; return; }
+  if (!t) { document.getElementById('err-1').textContent='Ingresa un token válido'; return; }
   document.getElementById('err-1').textContent = '';
-  const btn = document.querySelector('#step-1 .btn-primary');
-  btn.disabled = true; btn.textContent = 'Verificando...';
+  const btn = document.getElementById('btn-step1');
+  btn.disabled=true; btn.textContent='Verificando...';
   try {
-    const res = await fetch('https://discord.com/api/v10/users/@me/guilds', {
-      headers: { 'Authorization': t }
-    });
-    if (!res.ok) { document.getElementById('err-1').textContent = 'Token inválido o expirado.'; btn.disabled = false; btn.textContent = 'Continuar →'; return; }
+    const res = await fetch('https://discord.com/api/v10/users/@me/guilds', { headers:{'Authorization':t} });
+    if (!res.ok) { document.getElementById('err-1').textContent='Token inválido o expirado.'; btn.disabled=false; btn.textContent='Continuar →'; return; }
     allGuilds = await res.json();
     token = t;
-    renderServersGrid('origin-grid', 'origin');
-    renderServersGrid('dest-grid', 'dest');
+    const grid = document.getElementById('origin-grid');
+    grid.innerHTML = '';
+    allGuilds.forEach(g => grid.appendChild(buildServerCard(g,'origin')));
     gotoStep(2);
-  } catch (e) {
-    document.getElementById('err-1').textContent = 'Error: ' + e.message;
-  }
-  btn.disabled = false; btn.textContent = 'Continuar →';
+  } catch(e) { document.getElementById('err-1').textContent='Error: '+e.message; }
+  btn.disabled=false; btn.textContent='Continuar →';
 }
 
-// ──────────────────────────────────────────────
-// STEP 2 — Servidores
-// ──────────────────────────────────────────────
-function renderServersGrid(containerId, role) {
-  const grid = document.getElementById(containerId);
-  grid.innerHTML = '';
-  allGuilds.forEach(g => {
-    const card = document.createElement('div');
-    card.className = 'server-card';
-    card.dataset.id = g.id;
-    const banner = document.createElement('div');
-    banner.className = 'server-banner';
-    if (g.icon) {
-      const img = document.createElement('img');
-      img.src = `https://cdn.discordapp.com/icons/${g.id}/${g.icon}.png?size=256`;
-      img.alt = g.name;
-      banner.appendChild(img);
-    } else {
-      const letter = document.createElement('span');
-      letter.className = 'fallback-letter';
-      letter.textContent = g.name.charAt(0).toUpperCase();
-      banner.appendChild(letter);
-    }
-    const info = document.createElement('div');
-    info.className = 'server-info';
-    info.innerHTML = `<div class="server-name">${g.name}</div><div class="server-badge">${g.owner ? '👑 owner' : 'miembro'}</div>`;
-    card.appendChild(banner);
-    card.appendChild(info);
-    card.onclick = () => selectServer(role, g.id, containerId);
-    grid.appendChild(card);
-  });
-}
-
-function selectServer(role, id, containerId) {
-  if (role === 'origin') originId = id;
-  else destId = id;
-  document.querySelectorAll('#' + containerId + ' .server-card').forEach(c => c.classList.toggle('selected', c.dataset.id === id));
+// ── PASO 2 ──
+function selectServer(role, g, cardEl) {
+  const containerId = role==='origin' ? 'origin-grid' : 'dest-grid';
+  document.querySelectorAll('#'+containerId+' .server-card').forEach(c=>c.classList.remove('selected'));
+  cardEl.classList.add('selected');
+  if (role==='origin') originId=g.id;
+  else destId=g.id;
 }
 
 async function step2Submit() {
-  if (!originId) { document.getElementById('err-2a').textContent = 'Selecciona el servidor origen'; return; }
-  if (!destId) { document.getElementById('err-2b').textContent = 'Selecciona el servidor destino'; return; }
-  if (originId === destId) { document.getElementById('err-2b').textContent = 'Origen y destino no pueden ser el mismo servidor'; return; }
-  document.getElementById('err-2a').textContent = '';
-  document.getElementById('err-2b').textContent = '';
-
-  const btn = document.querySelector('#step-2 .btn-primary');
-  btn.disabled = true; btn.textContent = 'Cargando canales...';
+  if (!originId) { document.getElementById('err-2').textContent='Selecciona un servidor origen'; return; }
+  document.getElementById('err-2').textContent='';
+  const btn = document.getElementById('btn-step2');
+  btn.disabled=true; btn.textContent='Cargando canales...';
   try {
-    const res = await fetch(`https://discord.com/api/v10/guilds/${originId}/channels`, {
-      headers: { 'Authorization': token }
-    });
-    if (!res.ok) { document.getElementById('err-2a').textContent = 'No se pudieron cargar los canales (¿tienes acceso?)'; btn.disabled = false; btn.textContent = 'Continuar →'; return; }
+    const res = await fetch(`https://discord.com/api/v10/guilds/${originId}/channels`, { headers:{'Authorization':token} });
+    if (!res.ok) { document.getElementById('err-2').textContent='No se pudieron cargar los canales'; btn.disabled=false; btn.textContent='Continuar →'; return; }
     originChannels = await res.json();
-    renderChannelList();
+
+    // Build dest grid
+    const dg = document.getElementById('dest-grid');
+    dg.innerHTML='';
+    allGuilds.forEach(g => {
+      const card = buildServerCard(g,'dest');
+      if (g.id===originId) { card.style.opacity='0.3'; card.style.pointerEvents='none'; }
+      dg.appendChild(card);
+    });
+
+    // Origin preview
+    const og = allGuilds.find(g=>g.id===originId);
+    if (og) {
+      document.getElementById('origin-preview-name').textContent = og.name;
+      const pimg = document.getElementById('origin-preview-img');
+      if (og.icon) pimg.src=`https://cdn.discordapp.com/icons/${og.id}/${og.icon}.png?size=64`;
+      else { pimg.style.background='var(--accent)'; pimg.src=''; }
+      document.getElementById('origin-preview').classList.remove('hidden');
+    }
+
     gotoStep(3);
-  } catch (e) {
-    document.getElementById('err-2a').textContent = 'Error: ' + e.message;
-  }
-  btn.disabled = false; btn.textContent = 'Continuar →';
+  } catch(e) { document.getElementById('err-2').textContent='Error: '+e.message; }
+  btn.disabled=false; btn.textContent='Continuar →';
 }
 
-// ──────────────────────────────────────────────
-// STEP 3 — Canal list
-// ──────────────────────────────────────────────
+// ── PASO 3 ──
+function step3Submit() {
+  if (!destId) { document.getElementById('err-3').textContent='Selecciona un servidor destino'; return; }
+  if (destId===originId) { document.getElementById('err-3').textContent='Origen y destino no pueden ser el mismo'; return; }
+  document.getElementById('err-3').textContent='';
+  renderChannelList();
+  gotoStep(4);
+}
+
+// ── PASO 4 ──
 function renderChannelList() {
   const list = document.getElementById('channel-list');
-  list.innerHTML = '';
-  selectedIds = new Set();
+  list.innerHTML=''; selectedIds=new Set();
+  const cats = originChannels.filter(c=>c.type===4).sort((a,b)=>a.position-b.position);
+  const nocat = originChannels.filter(c=>c.type!==4&&!c.parent_id).sort((a,b)=>a.position-b.position);
 
-  // Separate categories and channels
-  const cats = originChannels.filter(c => c.type === 4).sort((a, b) => a.position - b.position);
-  const nocatChannels = originChannels.filter(c => c.type !== 4 && !c.parent_id).sort((a, b) => a.position - b.position);
-
-  // Channels without category
-  if (nocatChannels.length > 0) {
-    const hdr = document.createElement('div');
-    hdr.className = 'category-header';
-    const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = true;
-    cb.onclick = (e) => { e.stopPropagation(); toggleCategoryCheck('__nocategory', cb.checked); };
-    const caret = document.createElement('span'); caret.className = 'caret open'; caret.textContent = '▶';
-    hdr.appendChild(cb); hdr.appendChild(caret);
-    hdr.appendChild(Object.assign(document.createTextNode(' — Sin categoría — '), {}));
-    hdr.onclick = (e) => { if (e.target !== cb) toggleCollapse('__nocategory', caret); };
-    list.appendChild(hdr);
-    const group = document.createElement('div'); group.id = 'group-__nocategory';
-    nocatChannels.forEach(ch => group.appendChild(buildChannelItem(ch)));
-    list.appendChild(group);
-    nocatChannels.forEach(ch => { selectedIds.add(ch.id); });
+  if (nocat.length>0) {
+    list.appendChild(buildCatHeader('__nocat','— Sin categoría —'));
+    const g=document.createElement('div'); g.id='group-__nocat';
+    nocat.forEach(ch=>{g.appendChild(buildChannelItem(ch)); selectedIds.add(ch.id);});
+    list.appendChild(g);
   }
-
-  // Categories + their children
-  cats.forEach(cat => {
-    const children = originChannels.filter(c => c.parent_id === cat.id).sort((a, b) => a.position - b.position);
-    const hdr = document.createElement('div');
-    hdr.className = 'category-header';
-    const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = true;
-    cb.onclick = (e) => { e.stopPropagation(); toggleCategoryCheck(cat.id, cb.checked); };
-    const caret = document.createElement('span'); caret.className = 'caret open'; caret.textContent = '▶';
-    const nameSpan = document.createElement('span');
-    nameSpan.textContent = ' ' + cat.name;
-    hdr.appendChild(cb); hdr.appendChild(caret); hdr.appendChild(nameSpan);
-    hdr.onclick = (e) => { if (e.target !== cb) toggleCollapse(cat.id, caret); };
-    list.appendChild(hdr);
-    const group = document.createElement('div'); group.id = 'group-' + cat.id;
-    children.forEach(ch => group.appendChild(buildChannelItem(ch)));
-    list.appendChild(group);
+  cats.forEach(cat=>{
+    list.appendChild(buildCatHeader(cat.id,cat.name));
+    const g=document.createElement('div'); g.id='group-'+cat.id;
+    originChannels.filter(c=>c.parent_id===cat.id).sort((a,b)=>a.position-b.position)
+      .forEach(ch=>{g.appendChild(buildChannelItem(ch)); selectedIds.add(ch.id);});
+    list.appendChild(g);
     selectedIds.add(cat.id);
-    children.forEach(ch => selectedIds.add(ch.id));
   });
-
   updateSelCount();
+}
+
+function buildCatHeader(catId,name) {
+  const hdr=document.createElement('div'); hdr.className='category-header';
+  const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=true;
+  cb.onclick=(e)=>{e.stopPropagation(); toggleCatCheck(catId,cb.checked);};
+  const caret=document.createElement('span'); caret.className='caret open'; caret.textContent='▶';
+  hdr.appendChild(cb); hdr.appendChild(caret); hdr.appendChild(document.createTextNode(' '+name));
+  hdr.onclick=(e)=>{if(e.target!==cb) toggleCollapse(catId,caret);};
+  return hdr;
 }
 
 function buildChannelItem(ch) {
-  const info = CHANNEL_TYPES[ch.type] || { icon: '?', label: 'desconocido' };
-  const item = document.createElement('div');
-  item.className = 'channel-item selected';
-  item.dataset.id = ch.id;
-  const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = true;
-  cb.onclick = (e) => { e.stopPropagation(); toggleChannel(ch.id, cb.checked, item); };
-  const icon = document.createElement('span'); icon.className = 'ch-icon'; icon.textContent = info.icon;
-  const name = document.createElement('span'); name.className = 'ch-name'; name.textContent = ch.name;
-  const type = document.createElement('span'); type.className = 'ch-type'; type.textContent = info.label;
+  const info=CH[ch.type]||{icon:'?',label:'?'};
+  const item=document.createElement('div'); item.className='channel-item selected'; item.dataset.id=ch.id;
+  const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=true;
+  cb.onclick=(e)=>{e.stopPropagation(); toggleCh(ch.id,cb.checked,item);};
+  const icon=document.createElement('span'); icon.className='ch-icon'; icon.textContent=info.icon;
+  const name=document.createElement('span'); name.className='ch-name'; name.textContent=ch.name;
+  const type=document.createElement('span'); type.className='ch-type'; type.textContent=info.label;
   item.appendChild(cb); item.appendChild(icon); item.appendChild(name); item.appendChild(type);
-  item.onclick = (e) => { if (e.target !== cb) { cb.checked = !cb.checked; toggleChannel(ch.id, cb.checked, item); } };
+  item.onclick=(e)=>{if(e.target!==cb){cb.checked=!cb.checked; toggleCh(ch.id,cb.checked,item);}};
   return item;
 }
 
-function toggleChannel(id, checked, item) {
-  if (checked) { selectedIds.add(id); item.classList.add('selected'); }
-  else { selectedIds.delete(id); item.classList.remove('selected'); }
+function toggleCh(id,checked,item) {
+  if(checked){selectedIds.add(id);item.classList.add('selected');}
+  else{selectedIds.delete(id);item.classList.remove('selected');}
   updateSelCount();
 }
 
-function toggleCategoryCheck(catId, checked) {
-  // Also include/exclude the category itself
-  const cats = originChannels.filter(c => c.type === 4);
-  const cat = cats.find(c => c.id === catId);
-  if (cat) { if (checked) selectedIds.add(catId); else selectedIds.delete(catId); }
-
-  const group = document.getElementById('group-' + catId);
-  if (!group) return;
-  group.querySelectorAll('.channel-item').forEach(item => {
-    const cb = item.querySelector('input[type=checkbox]');
-    cb.checked = checked;
-    toggleChannel(item.dataset.id, checked, item);
+function toggleCatCheck(catId,checked) {
+  const cat=originChannels.find(c=>c.id===catId);
+  if(cat){checked?selectedIds.add(catId):selectedIds.delete(catId);}
+  const g=document.getElementById('group-'+catId); if(!g)return;
+  g.querySelectorAll('.channel-item').forEach(item=>{
+    const cb=item.querySelector('input'); cb.checked=checked; toggleCh(item.dataset.id,checked,item);
   });
 }
 
-function toggleCollapse(catId, caret) {
-  const group = document.getElementById('group-' + catId);
-  if (!group) return;
-  const isOpen = caret.classList.contains('open');
-  group.style.display = isOpen ? 'none' : 'block';
-  caret.classList.toggle('open', !isOpen);
+function toggleCollapse(catId,caret) {
+  const g=document.getElementById('group-'+catId); if(!g)return;
+  const open=caret.classList.contains('open');
+  g.style.display=open?'none':'block'; caret.classList.toggle('open',!open);
 }
 
 function selectAll() {
-  document.querySelectorAll('#channel-list .channel-item').forEach(item => {
-    item.classList.add('selected');
-    item.querySelector('input').checked = true;
-    selectedIds.add(item.dataset.id);
+  document.querySelectorAll('#channel-list .channel-item').forEach(item=>{
+    item.classList.add('selected'); item.querySelector('input').checked=true; selectedIds.add(item.dataset.id);
   });
-  document.querySelectorAll('#channel-list .category-header input').forEach(cb => cb.checked = true);
-  originChannels.filter(c => c.type === 4).forEach(c => selectedIds.add(c.id));
+  document.querySelectorAll('#channel-list .category-header input').forEach(cb=>cb.checked=true);
+  originChannels.filter(c=>c.type===4).forEach(c=>selectedIds.add(c.id));
   updateSelCount();
 }
 
 function deselectAll() {
-  document.querySelectorAll('#channel-list .channel-item').forEach(item => {
-    item.classList.remove('selected');
-    item.querySelector('input').checked = false;
-    selectedIds.delete(item.dataset.id);
+  document.querySelectorAll('#channel-list .channel-item').forEach(item=>{
+    item.classList.remove('selected'); item.querySelector('input').checked=false; selectedIds.delete(item.dataset.id);
   });
-  document.querySelectorAll('#channel-list .category-header input').forEach(cb => cb.checked = false);
-  originChannels.filter(c => c.type === 4).forEach(c => selectedIds.delete(c.id));
+  document.querySelectorAll('#channel-list .category-header input').forEach(cb=>cb.checked=false);
+  originChannels.filter(c=>c.type===4).forEach(c=>selectedIds.delete(c.id));
   updateSelCount();
 }
 
-function updateSelCount() {
-  document.getElementById('sel-count').textContent = selectedIds.size + ' sel.';
+function updateSelCount() { document.getElementById('sel-count').textContent=selectedIds.size+' sel.'; }
+
+function step4Submit() {
+  if(selectedIds.size===0){document.getElementById('err-4').textContent='Selecciona al menos un canal'; return;}
+  document.getElementById('err-4').textContent='';
+  gotoStep(5);
+  runCopy();
 }
 
-// ──────────────────────────────────────────────
-// STEP 4 — Copy
-// ──────────────────────────────────────────────
-async function step3Submit() {
-  if (selectedIds.size === 0) { document.getElementById('err-3').textContent = 'Selecciona al menos un canal o categoría'; return; }
-  document.getElementById('err-3').textContent = '';
-  gotoStep(4);
-  await runCopy();
-}
-
+// ── PASO 5 ──
 async function runCopy() {
-  const delay = parseInt(document.getElementById('opt-delay').value) || 600;
-  const copyTopics = document.getElementById('opt-topics').checked;
-  const copyNsfw = document.getElementById('opt-nsfw').checked;
-  const copySlowmode = document.getElementById('opt-slowmode').checked;
-  const deleteExisting = document.getElementById('opt-delete-existing').checked;
+  const delay=parseInt(document.getElementById('opt-delay').value)||600;
+  const copyTopics=document.getElementById('opt-topics').checked;
+  const copyNsfw=document.getElementById('opt-nsfw').checked;
+  const copySlowmode=document.getElementById('opt-slowmode').checked;
+  const delExist=document.getElementById('opt-delete-existing').checked;
 
-  // Filter selected channels
-  const selChannels = originChannels.filter(c => selectedIds.has(c.id));
-  const cats = selChannels.filter(c => c.type === 4).sort((a, b) => a.position - b.position);
-  const nonCats = selChannels.filter(c => c.type !== 4);
+  const sel=originChannels.filter(c=>selectedIds.has(c.id));
+  const cats=sel.filter(c=>c.type===4).sort((a,b)=>a.position-b.position);
+  const nonCats=sel.filter(c=>c.type!==4);
+  const total=cats.length+nonCats.length;
+  let done=0,errors=0,created=0;
 
-  const totalOps = (deleteExisting ? 0 : 0) + cats.length + nonCats.length;
-  let done = 0;
-
-  document.getElementById('progress-sub').textContent = `${totalOps} elementos a crear`;
-
-  // Stats
-  const statsHtml = `
+  document.getElementById('progress-sub').textContent=`${total} elementos a crear`;
+  document.getElementById('progress-stats').innerHTML=`
     <div class="stat-chip">Categorías: <span class="val">${cats.length}</span></div>
     <div class="stat-chip">Canales: <span class="val">${nonCats.length}</span></div>
-    <div class="stat-chip">Total: <span class="val">${totalOps}</span></div>
-  `;
-  document.getElementById('progress-stats').innerHTML = statsHtml;
+    <div class="stat-chip">Total: <span class="val">${total}</span></div>`;
 
-  let errors = 0;
-  let created = 0;
-
-  // Optionally delete existing channels
-  if (deleteExisting) {
-    log('Eliminando canales existentes en destino...', 'warn');
+  if (delExist) {
+    log('Eliminando canales existentes en destino...','warn');
     try {
-      const res = await fetch(`https://discord.com/api/v10/guilds/${destId}/channels`, {
-        headers: { 'Authorization': token }
-      });
-      if (res.ok) {
-        const existing = await res.json();
-        for (const ch of existing) {
+      const r=await fetch(`https://discord.com/api/v10/guilds/${destId}/channels`,{headers:{'Authorization':token}});
+      if(r.ok){
+        const ex=await r.json();
+        for(const ch of ex){
           await sleep(delay);
-          const dr = await fetch(`https://discord.com/api/v10/channels/${ch.id}`, {
-            method: 'DELETE',
-            headers: { 'Authorization': token }
-          });
-          if (dr.ok) log(`🗑 Eliminado: #${ch.name}`, 'warn');
-          else log(`Error eliminando #${ch.name}`, 'err');
+          const dr=await fetch(`https://discord.com/api/v10/channels/${ch.id}`,{method:'DELETE',headers:{'Authorization':token}});
+          log(dr.ok?`🗑 Eliminado: #${ch.name}`:`Error eliminando #${ch.name}`,dr.ok?'warn':'err');
         }
       }
-    } catch (e) { log('Error al eliminar canales: ' + e.message, 'err'); }
+    } catch(e){log('Error al eliminar: '+e.message,'err');}
   }
 
-  // Map old cat id → new cat id
-  const catMap = {};
+  const catMap={};
 
-  // Create categories first
-  for (const cat of cats) {
+  async function post(body) {
+    let r=await apiFetch(`/guilds/${destId}/channels`,{method:'POST',body:JSON.stringify(body)});
+    if(r.status===429){
+      const d=await r.json();
+      const wait=(d.retry_after||1)*1000+300;
+      log(`⏳ Rate limit, esperando ${Math.round(wait/1000)}s...`,'warn');
+      await sleep(wait);
+      r=await apiFetch(`/guilds/${destId}/channels`,{method:'POST',body:JSON.stringify(body)});
+    }
+    return r;
+  }
+
+  for(const cat of cats){
     await sleep(delay);
-    const body = { name: cat.name, type: 4 };
-    if (document.getElementById('opt-position').checked) body.position = cat.position;
-    try {
-      const res = await apiFetch(`/guilds/${destId}/channels`, {
-        method: 'POST',
-        body: JSON.stringify(body)
-      });
-      if (res.status === 429) {
-        const data = await res.json();
-        const retry = (data.retry_after || 1) * 1000 + 200;
-        log(`⏳ Rate limit, esperando ${Math.round(retry/1000)}s...`, 'warn');
-        await sleep(retry);
-        const res2 = await apiFetch(`/guilds/${destId}/channels`, {
-          method: 'POST',
-          body: JSON.stringify(body)
-        });
-        if (res2.ok) {
-          const newCat = await res2.json();
-          catMap[cat.id] = newCat.id;
-          log(`✓ Categoría creada: ${cat.name}`, 'ok');
-          created++;
-        } else {
-          log(`✗ Error en categoría: ${cat.name} (${res2.status})`, 'err');
-          errors++;
-        }
-      } else if (res.ok) {
-        const newCat = await res.json();
-        catMap[cat.id] = newCat.id;
-        log(`✓ Categoría creada: ${cat.name}`, 'ok');
-        created++;
-      } else {
-        const errData = await res.json().catch(() => ({}));
-        log(`✗ Error en categoría: ${cat.name} (${res.status}) ${JSON.stringify(errData.message || '')}`, 'err');
-        errors++;
-      }
-    } catch (e) {
-      log(`✗ Excepción en categoría: ${cat.name} — ${e.message}`, 'err');
-      errors++;
-    }
-    done++;
-    setProgress(done, totalOps, `Creando categorías... (${done}/${totalOps})`);
+    const body={name:cat.name,type:4};
+    if(document.getElementById('opt-position').checked) body.position=cat.position;
+    try{
+      const r=await post(body);
+      if(r.ok){const nc=await r.json();catMap[cat.id]=nc.id;log(`✓ 📁 ${cat.name}`,'ok');created++;}
+      else{const e=await r.json().catch(()=>({}));log(`✗ 📁 ${cat.name} (${r.status}) ${e.message||''}`,'err');errors++;}
+    }catch(e){log(`✗ ${cat.name} — ${e.message}`,'err');errors++;}
+    done++; setProgress(done,total,`Categorías... (${done}/${total})`);
   }
 
-  // Create channels (sorted by position)
-  const sortedChannels = nonCats.sort((a, b) => a.position - b.position);
-  for (const ch of sortedChannels) {
+  for(const ch of nonCats.sort((a,b)=>a.position-b.position)){
     await sleep(delay);
-    const body = { name: ch.name, type: ch.type };
-    if (ch.parent_id && catMap[ch.parent_id]) body.parent_id = catMap[ch.parent_id];
-    if (copyTopics && ch.topic) body.topic = ch.topic;
-    if (copyNsfw) body.nsfw = ch.nsfw || false;
-    if (copySlowmode && ch.rate_limit_per_user) body.rate_limit_per_user = ch.rate_limit_per_user;
-    if (document.getElementById('opt-position').checked) body.position = ch.position;
-    if (ch.type === 2) { // Voice
-      if (ch.bitrate) body.bitrate = ch.bitrate;
-      if (ch.user_limit) body.user_limit = ch.user_limit;
-    }
-    const info = CHANNEL_TYPES[ch.type] || { icon: '?', label: '' };
-    try {
-      const res = await apiFetch(`/guilds/${destId}/channels`, {
-        method: 'POST',
-        body: JSON.stringify(body)
-      });
-      if (res.status === 429) {
-        const data = await res.json();
-        const retry = (data.retry_after || 1) * 1000 + 200;
-        log(`⏳ Rate limit, esperando ${Math.round(retry/1000)}s...`, 'warn');
-        await sleep(retry);
-        const res2 = await apiFetch(`/guilds/${destId}/channels`, {
-          method: 'POST',
-          body: JSON.stringify(body)
-        });
-        if (res2.ok) {
-          log(`✓ ${info.icon} #${ch.name} (${info.label})`, 'ok');
-          created++;
-        } else {
-          log(`✗ Error: #${ch.name} (${res2.status})`, 'err');
-          errors++;
-        }
-      } else if (res.ok) {
-        log(`✓ ${info.icon} #${ch.name} (${info.label})`, 'ok');
-        created++;
-      } else {
-        const errData = await res.json().catch(() => ({}));
-        log(`✗ Error: #${ch.name} (${res.status}) ${errData.message || ''}`, 'err');
-        errors++;
-      }
-    } catch (e) {
-      log(`✗ Excepción: #${ch.name} — ${e.message}`, 'err');
-      errors++;
-    }
-    done++;
-    setProgress(done, totalOps, `Creando canales... (${done}/${totalOps})`);
+    const info=CH[ch.type]||{icon:'?',label:''};
+    const body={name:ch.name,type:ch.type};
+    if(ch.parent_id&&catMap[ch.parent_id]) body.parent_id=catMap[ch.parent_id];
+    if(copyTopics&&ch.topic) body.topic=ch.topic;
+    if(copyNsfw) body.nsfw=ch.nsfw||false;
+    if(copySlowmode&&ch.rate_limit_per_user) body.rate_limit_per_user=ch.rate_limit_per_user;
+    if(document.getElementById('opt-position').checked) body.position=ch.position;
+    if(ch.type===2){if(ch.bitrate)body.bitrate=ch.bitrate;if(ch.user_limit)body.user_limit=ch.user_limit;}
+    try{
+      const r=await post(body);
+      if(r.ok){log(`✓ ${info.icon} #${ch.name} (${info.label})`,'ok');created++;}
+      else{const e=await r.json().catch(()=>({}));log(`✗ #${ch.name} (${r.status}) ${e.message||''}`,'err');errors++;}
+    }catch(e){log(`✗ #${ch.name} — ${e.message}`,'err');errors++;}
+    done++; setProgress(done,total,`Canales... (${done}/${total})`);
   }
 
-  setProgress(totalOps, totalOps, 'Completado');
-  log(`─── Finalizado: ${created} creados, ${errors} errores ───`, errors > 0 ? 'warn' : 'ok');
+  setProgress(total,total,'Completado');
+  log(`─── Fin: ${created} creados, ${errors} errores ───`,errors>0?'warn':'ok');
 
-  await sleep(600);
+  await sleep(700);
   document.getElementById('progress-card').classList.add('hidden');
-  const rc = document.getElementById('result-card');
-  rc.classList.remove('hidden');
-  const originName = allGuilds.find(g => g.id === originId)?.name || originId;
-  const destName = allGuilds.find(g => g.id === destId)?.name || destId;
-  document.getElementById('result-sub').innerHTML =
-    `Se crearon <strong>${created}</strong> elementos desde <strong>${originName}</strong> hacia <strong>${destName}</strong>.<br>` +
-    (errors > 0 ? `<span style="color:var(--red)">${errors} errores (revisa el log)</span>` : 'Sin errores 🎉');
+  document.getElementById('result-card').classList.remove('hidden');
+  const oName=allGuilds.find(g=>g.id===originId)?.name||originId;
+  const dName=allGuilds.find(g=>g.id===destId)?.name||destId;
+  document.getElementById('result-sub').innerHTML=
+    `Se crearon <strong>${created}</strong> elementos desde <strong>${oName}</strong> hacia <strong>${dName}</strong>.<br>`+
+    (errors>0?`<span style="color:var(--red)">${errors} errores — revisa el log</span>`:'¡Sin errores! 🎉');
 }
 
-function restart() {
-  originId = null; destId = null; originChannels = []; selectedIds = new Set();
+function restart(){
+  originId=null;destId=null;originChannels=[];selectedIds=new Set();
   document.getElementById('progress-card').classList.remove('hidden');
   document.getElementById('result-card').classList.add('hidden');
-  document.getElementById('log-box').innerHTML = '';
+  document.getElementById('log-box').innerHTML='';
+  document.getElementById('inp-token').value='';
   gotoStep(1);
 }
 </script>
