@@ -55,7 +55,9 @@ input:focus{border-color:var(--accent)}
 .server-card{background:var(--surface2);border:2px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;transition:all .2s}
 .server-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.3)}
 .server-card.selected{border-color:var(--accent);background:rgba(88,101,242,.08)}
-.server-banner{width:100%;height:90px;background:linear-gradient(135deg,#2a2d3e,#1c1f2e);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:rgba(255,255,255,.15);background-size:cover;background-position:center}
+.server-banner{width:100%;height:90px;background:linear-gradient(135deg,#2a2d3e,#1c1f2e);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:rgba(255,255,255,.15);overflow:hidden;position:relative}
+.server-banner img{width:100%;height:100%;object-fit:cover;object-position:center;position:absolute;top:0;left:0}
+.server-banner .fallback-letter{position:relative;z-index:1}
 .server-info{padding:10px 12px}
 .server-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .server-badge{font-size:10px;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-top:3px}
@@ -375,8 +377,17 @@ function renderServersGrid(containerId, role) {
     card.dataset.id = g.id;
     const banner = document.createElement('div');
     banner.className = 'server-banner';
-    if (g.icon) banner.style.backgroundImage = `url(https://cdn.discordapp.com/icons/${g.id}/${g.icon}.png?size=128)`;
-    else banner.textContent = g.name.charAt(0).toUpperCase();
+    if (g.icon) {
+      const img = document.createElement('img');
+      img.src = `https://cdn.discordapp.com/icons/${g.id}/${g.icon}.png?size=256`;
+      img.alt = g.name;
+      banner.appendChild(img);
+    } else {
+      const letter = document.createElement('span');
+      letter.className = 'fallback-letter';
+      letter.textContent = g.name.charAt(0).toUpperCase();
+      banner.appendChild(letter);
+    }
     const info = document.createElement('div');
     info.className = 'server-info';
     info.innerHTML = `<div class="server-name">${g.name}</div><div class="server-badge">${g.owner ? '👑 owner' : 'miembro'}</div>`;
