@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discord Channel Copier</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0f14;
+  --surface:#151820;
+  --surface2:#1c2030;
+  --border:#252a3a;
+  --accent:#5865f2;
+  --accent2:#7289da;
+  --green:#57f287;
+  --red:#ed4245;
+  --yellow:#fee75c;
+  --text:#e3e5e8;
+  --muted:#72767d;
+  --radius:10px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Syne',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;justify-content:center;padding:30px 16px;background-image:radial-gradient(ellipse at 20% 10%,rgba(88,101,242,.12) 0%,transparent 50%),radial-gradient(ellipse at 80% 90%,rgba(114,137,218,.08) 0%,transparent 50%)}
+.wrap{width:100%;max-width:860px}
+.logo-row{display:flex;align-items:center;gap:14px;margin-bottom:36px}
+.logo-icon{width:48px;height:48px;background:var(--accent);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;box-shadow:0 0 24px rgba(88,101,242,.4)}
+.logo-text h1{font-size:22px;font-weight:800;letter-spacing:-.5px}
+.logo-text p{font-size:12px;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-top:2px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px;margin-bottom:20px}
+.card-title{font-size:18px;font-weight:700;margin-bottom:6px}
+.card-sub{font-size:13px;color:var(--muted);margin-bottom:22px;line-height:1.5}
+.warn{background:rgba(254,231,92,.07);border:1px solid rgba(254,231,92,.25);border-radius:var(--radius);padding:14px 16px;font-size:12.5px;color:#cfc37a;line-height:1.6;margin-bottom:22px;font-family:'JetBrains Mono',monospace}
+.warn strong{color:var(--yellow)}
+label{display:block;font-size:12px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+input[type="password"],input[type="text"]{width:100%;padding:12px 14px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);font-size:14px;font-family:'JetBrains Mono',monospace;outline:none;transition:border .2s}
+input:focus{border-color:var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border:none;border-radius:var(--radius);font-family:'Syne',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;text-decoration:none}
+.btn-primary{background:var(--accent);color:#fff;width:100%;justify-content:center}
+.btn-primary:hover{background:#4752c4;box-shadow:0 0 20px rgba(88,101,242,.35)}
+.btn-primary:disabled{opacity:.45;cursor:not-allowed}
+.btn-secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+.btn-green{background:rgba(87,242,135,.12);color:var(--green);border:1px solid rgba(87,242,135,.25)}
+.btn-green:hover{background:rgba(87,242,135,.2)}
+.btn-sm{padding:8px 14px;font-size:12px}
+.error{color:var(--red);font-size:13px;margin-top:10px;font-family:'JetBrains Mono',monospace}
+.hidden{display:none!important}
+
+/* Servers */
+.servers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:20px;max-height:420px;overflow-y:auto;padding-right:4px}
+.servers-grid::-webkit-scrollbar{width:4px}
+.servers-grid::-webkit-scrollbar-track{background:var(--surface2)}
+.servers-grid::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+.server-card{background:var(--surface2);border:2px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;transition:all .2s}
+.server-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.server-card.selected{border-color:var(--accent);background:rgba(88,101,242,.08)}
+.server-banner{width:100%;height:90px;background:linear-gradient(135deg,#2a2d3e,#1c1f2e);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:rgba(255,255,255,.15);background-size:cover;background-position:center}
+.server-info{padding:10px 12px}
+.server-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.server-badge{font-size:10px;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-top:3px}
+
+/* Channels panel */
+.channels-panel{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:680px){.channels-panel{grid-template-columns:1fr}}
+.panel-box{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:18px;flex:1}
+.panel-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.panel-title{font-size:13px;font-weight:700;display:flex;align-items:center;gap:7px}
+.panel-title .dot{width:8px;height:8px;border-radius:50%}
+.dot-blue{background:var(--accent)}
+.dot-green{background:var(--green)}
+.channel-list{max-height:380px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;padding-right:4px}
+.channel-list::-webkit-scrollbar{width:3px}
+.channel-list::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+.category-header{display:flex;align-items:center;gap:6px;padding:10px 8px 6px;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);cursor:pointer;border-radius:6px;transition:background .15s;user-select:none}
+.category-header:hover{background:rgba(255,255,255,.04)}
+.category-header input[type=checkbox]{width:14px;height:14px;accent-color:var(--accent);cursor:pointer;flex-shrink:0}
+.caret{font-size:9px;transition:transform .2s;margin-right:2px}
+.caret.open{transform:rotate(90deg)}
+.channel-item{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 28px;border-radius:6px;font-size:13px;color:var(--muted);cursor:pointer;transition:all .15s}
+.channel-item:hover{background:rgba(255,255,255,.04);color:var(--text)}
+.channel-item.selected{color:var(--text);background:rgba(88,101,242,.1)}
+.channel-item input[type=checkbox]{width:13px;height:13px;accent-color:var(--accent);cursor:pointer;flex-shrink:0}
+.ch-icon{font-size:13px;opacity:.6;flex-shrink:0}
+.ch-name{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-type{font-size:10px;font-family:'JetBrains Mono',monospace;background:var(--border);border-radius:4px;padding:1px 5px;color:var(--muted);flex-shrink:0}
+.empty-state{text-align:center;padding:30px;color:var(--muted);font-size:13px}
+
+/* Summary */
+.summary-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.stat-chip{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:8px 14px;font-size:12px;font-family:'JetBrains Mono',monospace;color:var(--muted);display:flex;align-items:center;gap:6px}
+.stat-chip .val{color:var(--text);font-weight:700}
+
+/* Destination */
+.dest-row{display:flex;gap:10px}
+.dest-row input{flex:1}
+
+/* Progress */
+.progress-wrap{margin-top:14px}
+.progress-label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px;font-family:'JetBrains Mono',monospace}
+.progress-bar-bg{background:var(--surface2);border-radius:6px;height:8px;overflow:hidden;border:1px solid var(--border)}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:6px;transition:width .3s;width:0%}
+.log-box{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:14px;max-height:220px;overflow-y:auto;margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:1.8}
+.log-box::-webkit-scrollbar{width:3px}
+.log-box::-webkit-scrollbar-thumb{background:var(--border)}
+.log-ok{color:var(--green)}
+.log-err{color:var(--red)}
+.log-info{color:var(--muted)}
+.log-warn{color:var(--yellow)}
+
+/* Step nav */
+.steps-row{display:flex;align-items:center;gap:0;margin-bottom:28px}
+.step-dot{width:28px;height:28px;border-radius:50%;background:var(--surface2);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--muted);flex-shrink:0;transition:all .3s}
+.step-dot.active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 0 14px rgba(88,101,242,.4)}
+.step-dot.done{background:rgba(87,242,135,.15);border-color:var(--green);color:var(--green)}
+.step-line{flex:1;height:2px;background:var(--border);transition:background .3s}
+.step-line.done{background:var(--green)}
+.btn-row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+
+/* Result overlay */
+.result-box{background:rgba(87,242,135,.07);border:1px solid rgba(87,242,135,.25);border-radius:12px;padding:22px;text-align:center}
+.result-icon{font-size:42px;margin-bottom:10px}
+.result-title{font-size:20px;font-weight:800;color:var(--green);margin-bottom:6px}
+.result-sub{font-size:13px;color:var(--muted);line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="logo-row">
+    <div class="logo-icon">📋</div>
+    <div class="logo-text">
+      <h1>Discord Channel Copier</h1>
+      <p>// copia canales y categorías entre servidores</p>
+    </div>
+  </div>
+
+  <!-- Steps indicator -->
+  <div class="steps-row" id="steps-row">
+    <div class="step-dot active" id="sdot-1">1</div>
+    <div class="step-line" id="sline-1"></div>
+    <div class="step-dot" id="sdot-2">2</div>
+    <div class="step-line" id="sline-2"></div>
+    <div class="step-dot" id="sdot-3">3</div>
+    <div class="step-line" id="sline-3"></div>
+    <div class="step-dot" id="sdot-4">4</div>
+  </div>
+
+  <!-- PASO 1: Token -->
+  <div id="step-1">
+    <div class="card">
+      <div class="card-title">Autenticación</div>
+      <div class="card-sub">Ingresa tu token de usuario de Discord para acceder a tus servidores</div>
+      <div class="warn"><strong>⚠ Advertencia:</strong> Tu token solo se utiliza localmente en tu navegador para consultar la API de Discord. Nunca se envía a ningún servidor externo. Úsalo bajo tu propio riesgo y no lo compartas con nadie.</div>
+      <label>Token de usuario Discord</label>
+      <input type="password" id="inp-token" placeholder="Pega tu token aquí..." autocomplete="off">
+      <div id="err-1" class="error"></div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="step1Submit()">Continuar →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASO 2: Seleccionar servidores -->
+  <div id="step-2" class="hidden">
+    <div class="card">
+      <div class="card-title">Servidor origen</div>
+      <div class="card-sub">Selecciona el servidor del que quieres copiar los canales</div>
+      <div id="origin-grid" class="servers-grid"></div>
+      <div id="err-2a" class="error"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Servidor destino</div>
+      <div class="card-sub">Selecciona el servidor donde se crearán los canales (necesitas permisos de gestión)</div>
+      <div id="dest-grid" class="servers-grid"></div>
+      <div id="err-2b" class="error"></div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="gotoStep(1)">← Atrás</button>
+        <button class="btn btn-primary" style="flex:1" onclick="step2Submit()">Continuar →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASO 3: Seleccionar canales -->
+  <div id="step-3" class="hidden">
+    <div class="card">
+      <div class="card-title">Selecciona canales a copiar</div>
+      <div class="card-sub">Elige las categorías y canales del servidor origen que deseas replicar</div>
+      <div class="btn-row" style="margin-bottom:16px;margin-top:0">
+        <button class="btn btn-secondary btn-sm" onclick="selectAll()">✓ Seleccionar todo</button>
+        <button class="btn btn-secondary btn-sm" onclick="deselectAll()">✕ Desmarcar todo</button>
+      </div>
+      <div class="channels-panel">
+        <div class="panel-box">
+          <div class="panel-header">
+            <span class="panel-title"><span class="dot dot-blue"></span>Canales y categorías</span>
+            <span id="sel-count" style="font-size:12px;color:var(--muted);font-family:'JetBrains Mono',monospace">0 sel.</span>
+          </div>
+          <div id="channel-list" class="channel-list"></div>
+        </div>
+        <div class="panel-box">
+          <div class="panel-header">
+            <span class="panel-title"><span class="dot dot-green"></span>Opciones de copia</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <label style="cursor:pointer;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--text)">
+              <input type="checkbox" id="opt-topics" checked style="width:15px;height:15px;accent-color:var(--accent)">
+              Copiar descripciones (topics)
+            </label>
+            <label style="cursor:pointer;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--text)">
+              <input type="checkbox" id="opt-nsfw" checked style="width:15px;height:15px;accent-color:var(--accent)">
+              Copiar flag NSFW
+            </label>
+            <label style="cursor:pointer;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--text)">
+              <input type="checkbox" id="opt-slowmode" checked style="width:15px;height:15px;accent-color:var(--accent)">
+              Copiar slowmode
+            </label>
+            <label style="cursor:pointer;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--text)">
+              <input type="checkbox" id="opt-position" checked style="width:15px;height:15px;accent-color:var(--accent)">
+              Respetar posición/orden
+            </label>
+            <label style="cursor:pointer;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--text)">
+              <input type="checkbox" id="opt-delete-existing" style="width:15px;height:15px;accent-color:var(--red)">
+              <span>Eliminar canales existentes en destino <span style="color:var(--red);font-size:11px">(¡irreversible!)</span></span>
+            </label>
+            <div style="border-top:1px solid var(--border);padding-top:14px">
+              <label>Delay entre peticiones (ms)</label>
+              <input type="text" id="opt-delay" value="600" style="font-family:'JetBrains Mono',monospace">
+              <div style="font-size:11px;color:var(--muted);margin-top:6px">Recomendado: 500-1000ms para evitar rate limits</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="err-3" class="error"></div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="gotoStep(2)">← Atrás</button>
+        <button class="btn btn-primary" style="flex:1" onclick="step3Submit()">Iniciar copia →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASO 4: Progreso y resultado -->
+  <div id="step-4" class="hidden">
+    <div class="card" id="progress-card">
+      <div class="card-title">Copiando canales...</div>
+      <div class="card-sub" id="progress-sub">Preparando operación</div>
+      <div class="summary-bar" id="progress-stats"></div>
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span id="prog-label">Esperando...</span>
+          <span id="prog-pct">0%</span>
+        </div>
+        <div class="progress-bar-bg"><div class="progress-bar-fill" id="prog-fill"></div></div>
+      </div>
+      <div class="log-box" id="log-box"></div>
+    </div>
+    <div id="result-card" class="hidden">
+      <div class="result-box">
+        <div class="result-icon">🎉</div>
+        <div class="result-title">¡Copia completada!</div>
+        <div class="result-sub" id="result-sub">Los canales fueron creados exitosamente en el servidor destino.</div>
+      </div>
+      <div class="btn-row" style="margin-top:16px">
+        <button class="btn btn-secondary" onclick="restart()">Nueva copia</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ──────────────────────────────────────────────
+// STATE
+// ──────────────────────────────────────────────
+let token = '';
+let allGuilds = [];
+let originId = null;
+let destId = null;
+let originChannels = [];
+let selectedIds = new Set();
+
+// ──────────────────────────────────────────────
+// HELPERS
+// ──────────────────────────────────────────────
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+async function apiFetch(path, opts = {}) {
+  const res = await fetch('https://discord.com/api/v10' + path, {
+    ...opts,
+    headers: {
+      'Authorization': token,
+      'Content-Type': 'application/json',
+      ...(opts.headers || {})
+    }
+  });
+  return res;
+}
+
+function log(msg, type = 'info') {
+  const box = document.getElementById('log-box');
+  const line = document.createElement('div');
+  line.className = 'log-' + type;
+  const t = new Date().toLocaleTimeString('es', { hour12: false });
+  line.textContent = `[${t}] ${msg}`;
+  box.appendChild(line);
+  box.scrollTop = box.scrollHeight;
+}
+
+function setProgress(done, total, label) {
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-pct').textContent = pct + '%';
+  document.getElementById('prog-label').textContent = label || `${done} / ${total}`;
+}
+
+function gotoStep(n) {
+  [1, 2, 3, 4].forEach(i => {
+    document.getElementById('step-' + i).classList.add('hidden');
+    const dot = document.getElementById('sdot-' + i);
+    if (i < n) { dot.className = 'step-dot done'; dot.textContent = '✓'; }
+    else if (i === n) { dot.className = 'step-dot active'; dot.textContent = i; }
+    else { dot.className = 'step-dot'; dot.textContent = i; }
+    if (i < 4) document.getElementById('sline-' + i).className = 'step-line' + (i < n ? ' done' : '');
+  });
+  document.getElementById('step-' + n).classList.remove('hidden');
+}
+
+const CHANNEL_TYPES = {
+  0: { icon: '#', label: 'texto' },
+  2: { icon: '🔊', label: 'voz' },
+  4: { icon: '📁', label: 'categoría' },
+  5: { icon: '📢', label: 'anuncios' },
+  10: { icon: '🧵', label: 'hilo-anuncio' },
+  11: { icon: '🧵', label: 'hilo-público' },
+  12: { icon: '🧵', label: 'hilo-privado' },
+  13: { icon: '🎤', label: 'stage' },
+  15: { icon: '📋', label: 'foro' },
+  16: { icon: '🗂', label: 'media' }
+};
+
+// ──────────────────────────────────────────────
+// STEP 1 — Token
+// ──────────────────────────────────────────────
+async function step1Submit() {
+  const t = document.getElementById('inp-token').value.trim();
+  if (!t) { document.getElementById('err-1').textContent = 'Ingresa un token válido'; return; }
+  document.getElementById('err-1').textContent = '';
+  const btn = document.querySelector('#step-1 .btn-primary');
+  btn.disabled = true; btn.textContent = 'Verificando...';
+  try {
+    const res = await fetch('https://discord.com/api/v10/users/@me/guilds', {
+      headers: { 'Authorization': t }
+    });
+    if (!res.ok) { document.getElementById('err-1').textContent = 'Token inválido o expirado.'; btn.disabled = false; btn.textContent = 'Continuar →'; return; }
+    allGuilds = await res.json();
+    token = t;
+    renderServersGrid('origin-grid', 'origin');
+    renderServersGrid('dest-grid', 'dest');
+    gotoStep(2);
+  } catch (e) {
+    document.getElementById('err-1').textContent = 'Error: ' + e.message;
+  }
+  btn.disabled = false; btn.textContent = 'Continuar →';
+}
+
+// ──────────────────────────────────────────────
+// STEP 2 — Servidores
+// ──────────────────────────────────────────────
+function renderServersGrid(containerId, role) {
+  const grid = document.getElementById(containerId);
+  grid.innerHTML = '';
+  allGuilds.forEach(g => {
+    const card = document.createElement('div');
+    card.className = 'server-card';
+    card.dataset.id = g.id;
+    const banner = document.createElement('div');
+    banner.className = 'server-banner';
+    if (g.icon) banner.style.backgroundImage = `url(https://cdn.discordapp.com/icons/${g.id}/${g.icon}.png?size=128)`;
+    else banner.textContent = g.name.charAt(0).toUpperCase();
+    const info = document.createElement('div');
+    info.className = 'server-info';
+    info.innerHTML = `<div class="server-name">${g.name}</div><div class="server-badge">${g.owner ? '👑 owner' : 'miembro'}</div>`;
+    card.appendChild(banner);
+    card.appendChild(info);
+    card.onclick = () => selectServer(role, g.id, containerId);
+    grid.appendChild(card);
+  });
+}
+
+function selectServer(role, id, containerId) {
+  if (role === 'origin') originId = id;
+  else destId = id;
+  document.querySelectorAll('#' + containerId + ' .server-card').forEach(c => c.classList.toggle('selected', c.dataset.id === id));
+}
+
+async function step2Submit() {
+  if (!originId) { document.getElementById('err-2a').textContent = 'Selecciona el servidor origen'; return; }
+  if (!destId) { document.getElementById('err-2b').textContent = 'Selecciona el servidor destino'; return; }
+  if (originId === destId) { document.getElementById('err-2b').textContent = 'Origen y destino no pueden ser el mismo servidor'; return; }
+  document.getElementById('err-2a').textContent = '';
+  document.getElementById('err-2b').textContent = '';
+
+  const btn = document.querySelector('#step-2 .btn-primary');
+  btn.disabled = true; btn.textContent = 'Cargando canales...';
+  try {
+    const res = await fetch(`https://discord.com/api/v10/guilds/${originId}/channels`, {
+      headers: { 'Authorization': token }
+    });
+    if (!res.ok) { document.getElementById('err-2a').textContent = 'No se pudieron cargar los canales (¿tienes acceso?)'; btn.disabled = false; btn.textContent = 'Continuar →'; return; }
+    originChannels = await res.json();
+    renderChannelList();
+    gotoStep(3);
+  } catch (e) {
+    document.getElementById('err-2a').textContent = 'Error: ' + e.message;
+  }
+  btn.disabled = false; btn.textContent = 'Continuar →';
+}
+
+// ──────────────────────────────────────────────
+// STEP 3 — Canal list
+// ──────────────────────────────────────────────
+function renderChannelList() {
+  const list = document.getElementById('channel-list');
+  list.innerHTML = '';
+  selectedIds = new Set();
+
+  // Separate categories and channels
+  const cats = originChannels.filter(c => c.type === 4).sort((a, b) => a.position - b.position);
+  const nocatChannels = originChannels.filter(c => c.type !== 4 && !c.parent_id).sort((a, b) => a.position - b.position);
+
+  // Channels without category
+  if (nocatChannels.length > 0) {
+    const hdr = document.createElement('div');
+    hdr.className = 'category-header';
+    const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = true;
+    cb.onclick = (e) => { e.stopPropagation(); toggleCategoryCheck('__nocategory', cb.checked); };
+    const caret = document.createElement('span'); caret.className = 'caret open'; caret.textContent = '▶';
+    hdr.appendChild(cb); hdr.appendChild(caret);
+    hdr.appendChild(Object.assign(document.createTextNode(' — Sin categoría — '), {}));
+    hdr.onclick = (e) => { if (e.target !== cb) toggleCollapse('__nocategory', caret); };
+    list.appendChild(hdr);
+    const group = document.createElement('div'); group.id = 'group-__nocategory';
+    nocatChannels.forEach(ch => group.appendChild(buildChannelItem(ch)));
+    list.appendChild(group);
+    nocatChannels.forEach(ch => { selectedIds.add(ch.id); });
+  }
+
+  // Categories + their children
+  cats.forEach(cat => {
+    const children = originChannels.filter(c => c.parent_id === cat.id).sort((a, b) => a.position - b.position);
+    const hdr = document.createElement('div');
+    hdr.className = 'category-header';
+    const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = true;
+    cb.onclick = (e) => { e.stopPropagation(); toggleCategoryCheck(cat.id, cb.checked); };
+    const caret = document.createElement('span'); caret.className = 'caret open'; caret.textContent = '▶';
+    const nameSpan = document.createElement('span');
+    nameSpan.textContent = ' ' + cat.name;
+    hdr.appendChild(cb); hdr.appendChild(caret); hdr.appendChild(nameSpan);
+    hdr.onclick = (e) => { if (e.target !== cb) toggleCollapse(cat.id, caret); };
+    list.appendChild(hdr);
+    const group = document.createElement('div'); group.id = 'group-' + cat.id;
+    children.forEach(ch => group.appendChild(buildChannelItem(ch)));
+    list.appendChild(group);
+    selectedIds.add(cat.id);
+    children.forEach(ch => selectedIds.add(ch.id));
+  });
+
+  updateSelCount();
+}
+
+function buildChannelItem(ch) {
+  const info = CHANNEL_TYPES[ch.type] || { icon: '?', label: 'desconocido' };
+  const item = document.createElement('div');
+  item.className = 'channel-item selected';
+  item.dataset.id = ch.id;
+  const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = true;
+  cb.onclick = (e) => { e.stopPropagation(); toggleChannel(ch.id, cb.checked, item); };
+  const icon = document.createElement('span'); icon.className = 'ch-icon'; icon.textContent = info.icon;
+  const name = document.createElement('span'); name.className = 'ch-name'; name.textContent = ch.name;
+  const type = document.createElement('span'); type.className = 'ch-type'; type.textContent = info.label;
+  item.appendChild(cb); item.appendChild(icon); item.appendChild(name); item.appendChild(type);
+  item.onclick = (e) => { if (e.target !== cb) { cb.checked = !cb.checked; toggleChannel(ch.id, cb.checked, item); } };
+  return item;
+}
+
+function toggleChannel(id, checked, item) {
+  if (checked) { selectedIds.add(id); item.classList.add('selected'); }
+  else { selectedIds.delete(id); item.classList.remove('selected'); }
+  updateSelCount();
+}
+
+function toggleCategoryCheck(catId, checked) {
+  // Also include/exclude the category itself
+  const cats = originChannels.filter(c => c.type === 4);
+  const cat = cats.find(c => c.id === catId);
+  if (cat) { if (checked) selectedIds.add(catId); else selectedIds.delete(catId); }
+
+  const group = document.getElementById('group-' + catId);
+  if (!group) return;
+  group.querySelectorAll('.channel-item').forEach(item => {
+    const cb = item.querySelector('input[type=checkbox]');
+    cb.checked = checked;
+    toggleChannel(item.dataset.id, checked, item);
+  });
+}
+
+function toggleCollapse(catId, caret) {
+  const group = document.getElementById('group-' + catId);
+  if (!group) return;
+  const isOpen = caret.classList.contains('open');
+  group.style.display = isOpen ? 'none' : 'block';
+  caret.classList.toggle('open', !isOpen);
+}
+
+function selectAll() {
+  document.querySelectorAll('#channel-list .channel-item').forEach(item => {
+    item.classList.add('selected');
+    item.querySelector('input').checked = true;
+    selectedIds.add(item.dataset.id);
+  });
+  document.querySelectorAll('#channel-list .category-header input').forEach(cb => cb.checked = true);
+  originChannels.filter(c => c.type === 4).forEach(c => selectedIds.add(c.id));
+  updateSelCount();
+}
+
+function deselectAll() {
+  document.querySelectorAll('#channel-list .channel-item').forEach(item => {
+    item.classList.remove('selected');
+    item.querySelector('input').checked = false;
+    selectedIds.delete(item.dataset.id);
+  });
+  document.querySelectorAll('#channel-list .category-header input').forEach(cb => cb.checked = false);
+  originChannels.filter(c => c.type === 4).forEach(c => selectedIds.delete(c.id));
+  updateSelCount();
+}
+
+function updateSelCount() {
+  document.getElementById('sel-count').textContent = selectedIds.size + ' sel.';
+}
+
+// ──────────────────────────────────────────────
+// STEP 4 — Copy
+// ──────────────────────────────────────────────
+async function step3Submit() {
+  if (selectedIds.size === 0) { document.getElementById('err-3').textContent = 'Selecciona al menos un canal o categoría'; return; }
+  document.getElementById('err-3').textContent = '';
+  gotoStep(4);
+  await runCopy();
+}
+
+async function runCopy() {
+  const delay = parseInt(document.getElementById('opt-delay').value) || 600;
+  const copyTopics = document.getElementById('opt-topics').checked;
+  const copyNsfw = document.getElementById('opt-nsfw').checked;
+  const copySlowmode = document.getElementById('opt-slowmode').checked;
+  const deleteExisting = document.getElementById('opt-delete-existing').checked;
+
+  // Filter selected channels
+  const selChannels = originChannels.filter(c => selectedIds.has(c.id));
+  const cats = selChannels.filter(c => c.type === 4).sort((a, b) => a.position - b.position);
+  const nonCats = selChannels.filter(c => c.type !== 4);
+
+  const totalOps = (deleteExisting ? 0 : 0) + cats.length + nonCats.length;
+  let done = 0;
+
+  document.getElementById('progress-sub').textContent = `${totalOps} elementos a crear`;
+
+  // Stats
+  const statsHtml = `
+    <div class="stat-chip">Categorías: <span class="val">${cats.length}</span></div>
+    <div class="stat-chip">Canales: <span class="val">${nonCats.length}</span></div>
+    <div class="stat-chip">Total: <span class="val">${totalOps}</span></div>
+  `;
+  document.getElementById('progress-stats').innerHTML = statsHtml;
+
+  let errors = 0;
+  let created = 0;
+
+  // Optionally delete existing channels
+  if (deleteExisting) {
+    log('Eliminando canales existentes en destino...', 'warn');
+    try {
+      const res = await fetch(`https://discord.com/api/v10/guilds/${destId}/channels`, {
+        headers: { 'Authorization': token }
+      });
+      if (res.ok) {
+        const existing = await res.json();
+        for (const ch of existing) {
+          await sleep(delay);
+          const dr = await fetch(`https://discord.com/api/v10/channels/${ch.id}`, {
+            method: 'DELETE',
+            headers: { 'Authorization': token }
+          });
+          if (dr.ok) log(`🗑 Eliminado: #${ch.name}`, 'warn');
+          else log(`Error eliminando #${ch.name}`, 'err');
+        }
+      }
+    } catch (e) { log('Error al eliminar canales: ' + e.message, 'err'); }
+  }
+
+  // Map old cat id → new cat id
+  const catMap = {};
+
+  // Create categories first
+  for (const cat of cats) {
+    await sleep(delay);
+    const body = { name: cat.name, type: 4 };
+    if (document.getElementById('opt-position').checked) body.position = cat.position;
+    try {
+      const res = await apiFetch(`/guilds/${destId}/channels`, {
+        method: 'POST',
+        body: JSON.stringify(body)
+      });
+      if (res.status === 429) {
+        const data = await res.json();
+        const retry = (data.retry_after || 1) * 1000 + 200;
+        log(`⏳ Rate limit, esperando ${Math.round(retry/1000)}s...`, 'warn');
+        await sleep(retry);
+        const res2 = await apiFetch(`/guilds/${destId}/channels`, {
+          method: 'POST',
+          body: JSON.stringify(body)
+        });
+        if (res2.ok) {
+          const newCat = await res2.json();
+          catMap[cat.id] = newCat.id;
+          log(`✓ Categoría creada: ${cat.name}`, 'ok');
+          created++;
+        } else {
+          log(`✗ Error en categoría: ${cat.name} (${res2.status})`, 'err');
+          errors++;
+        }
+      } else if (res.ok) {
+        const newCat = await res.json();
+        catMap[cat.id] = newCat.id;
+        log(`✓ Categoría creada: ${cat.name}`, 'ok');
+        created++;
+      } else {
+        const errData = await res.json().catch(() => ({}));
+        log(`✗ Error en categoría: ${cat.name} (${res.status}) ${JSON.stringify(errData.message || '')}`, 'err');
+        errors++;
+      }
+    } catch (e) {
+      log(`✗ Excepción en categoría: ${cat.name} — ${e.message}`, 'err');
+      errors++;
+    }
+    done++;
+    setProgress(done, totalOps, `Creando categorías... (${done}/${totalOps})`);
+  }
+
+  // Create channels (sorted by position)
+  const sortedChannels = nonCats.sort((a, b) => a.position - b.position);
+  for (const ch of sortedChannels) {
+    await sleep(delay);
+    const body = { name: ch.name, type: ch.type };
+    if (ch.parent_id && catMap[ch.parent_id]) body.parent_id = catMap[ch.parent_id];
+    if (copyTopics && ch.topic) body.topic = ch.topic;
+    if (copyNsfw) body.nsfw = ch.nsfw || false;
+    if (copySlowmode && ch.rate_limit_per_user) body.rate_limit_per_user = ch.rate_limit_per_user;
+    if (document.getElementById('opt-position').checked) body.position = ch.position;
+    if (ch.type === 2) { // Voice
+      if (ch.bitrate) body.bitrate = ch.bitrate;
+      if (ch.user_limit) body.user_limit = ch.user_limit;
+    }
+    const info = CHANNEL_TYPES[ch.type] || { icon: '?', label: '' };
+    try {
+      const res = await apiFetch(`/guilds/${destId}/channels`, {
+        method: 'POST',
+        body: JSON.stringify(body)
+      });
+      if (res.status === 429) {
+        const data = await res.json();
+        const retry = (data.retry_after || 1) * 1000 + 200;
+        log(`⏳ Rate limit, esperando ${Math.round(retry/1000)}s...`, 'warn');
+        await sleep(retry);
+        const res2 = await apiFetch(`/guilds/${destId}/channels`, {
+          method: 'POST',
+          body: JSON.stringify(body)
+        });
+        if (res2.ok) {
+          log(`✓ ${info.icon} #${ch.name} (${info.label})`, 'ok');
+          created++;
+        } else {
+          log(`✗ Error: #${ch.name} (${res2.status})`, 'err');
+          errors++;
+        }
+      } else if (res.ok) {
+        log(`✓ ${info.icon} #${ch.name} (${info.label})`, 'ok');
+        created++;
+      } else {
+        const errData = await res.json().catch(() => ({}));
+        log(`✗ Error: #${ch.name} (${res.status}) ${errData.message || ''}`, 'err');
+        errors++;
+      }
+    } catch (e) {
+      log(`✗ Excepción: #${ch.name} — ${e.message}`, 'err');
+      errors++;
+    }
+    done++;
+    setProgress(done, totalOps, `Creando canales... (${done}/${totalOps})`);
+  }
+
+  setProgress(totalOps, totalOps, 'Completado');
+  log(`─── Finalizado: ${created} creados, ${errors} errores ───`, errors > 0 ? 'warn' : 'ok');
+
+  await sleep(600);
+  document.getElementById('progress-card').classList.add('hidden');
+  const rc = document.getElementById('result-card');
+  rc.classList.remove('hidden');
+  const originName = allGuilds.find(g => g.id === originId)?.name || originId;
+  const destName = allGuilds.find(g => g.id === destId)?.name || destId;
+  document.getElementById('result-sub').innerHTML =
+    `Se crearon <strong>${created}</strong> elementos desde <strong>${originName}</strong> hacia <strong>${destName}</strong>.<br>` +
+    (errors > 0 ? `<span style="color:var(--red)">${errors} errores (revisa el log)</span>` : 'Sin errores 🎉');
+}
+
+function restart() {
+  originId = null; destId = null; originChannels = []; selectedIds = new Set();
+  document.getElementById('progress-card').classList.remove('hidden');
+  document.getElementById('result-card').classList.add('hidden');
+  document.getElementById('log-box').innerHTML = '';
+  gotoStep(1);
+}
+</script>
+</body>
+</html>
