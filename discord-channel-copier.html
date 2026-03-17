@@ -219,7 +219,8 @@ input:focus{border-color:var(--accent)}
           <div class="panel-header">
             <span class="panel-title"><span class="dot dot-green"></span>Opciones de copia</span>
           </div>
-          <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin-bottom:2px">General</div>
             <label style="cursor:pointer;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--text)">
               <input type="checkbox" id="opt-topics" checked style="width:15px;height:15px;accent-color:var(--accent)">
               Copiar descripciones (topics)
@@ -236,14 +237,42 @@ input:focus{border-color:var(--accent)}
               <input type="checkbox" id="opt-position" checked style="width:15px;height:15px;accent-color:var(--accent)">
               Respetar posición/orden
             </label>
-            <label style="cursor:pointer;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--text)">
-              <input type="checkbox" id="opt-delete-existing" style="width:15px;height:15px;accent-color:var(--red)">
-              <span>Eliminar canales existentes en destino <span style="color:var(--red);font-size:11px">(¡irreversible!)</span></span>
-            </label>
-            <div style="border-top:1px solid var(--border);padding-top:14px">
+            <div style="border-top:1px solid var(--border);padding-top:12px;margin-top:2px">
+              <div style="font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin-bottom:10px">📋 Foro &amp; Media</div>
+              <label style="cursor:pointer;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--text)">
+                <input type="checkbox" id="opt-forum-guidelines" checked style="width:15px;height:15px;accent-color:var(--accent)">
+                Copiar directivas de publicación
+              </label>
+              <label style="cursor:pointer;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--text);margin-top:10px">
+                <input type="checkbox" id="opt-forum-tags" checked style="width:15px;height:15px;accent-color:var(--accent)">
+                Copiar etiquetas del foro
+              </label>
+              <label style="cursor:pointer;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--text);margin-top:10px">
+                <input type="checkbox" id="opt-forum-layout" checked style="width:15px;height:15px;accent-color:var(--accent)">
+                Copiar layout del foro (lista/galería)
+              </label>
+              <label style="cursor:pointer;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--text);margin-top:10px">
+                <input type="checkbox" id="opt-forum-require-tag" checked style="width:15px;height:15px;accent-color:var(--accent)">
+                Copiar si requiere etiqueta obligatoria
+              </label>
+            </div>
+            <div style="border-top:1px solid var(--border);padding-top:12px">
+              <div style="font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin-bottom:10px">🔊 Voz &amp; Stage</div>
+              <label style="cursor:pointer;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--text)">
+                <input type="checkbox" id="opt-voice" checked style="width:15px;height:15px;accent-color:var(--accent)">
+                Copiar bitrate y límite de usuarios
+              </label>
+            </div>
+            <div style="border-top:1px solid var(--border);padding-top:12px">
+              <label style="cursor:pointer;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--text)">
+                <input type="checkbox" id="opt-delete-existing" style="width:15px;height:15px;accent-color:var(--red)">
+                <span>Eliminar canales existentes en destino <span style="color:var(--red);font-size:11px">(¡irreversible!)</span></span>
+              </label>
+            </div>
+            <div style="border-top:1px solid var(--border);padding-top:12px">
               <label>Delay entre peticiones (ms)</label>
-              <input type="text" id="opt-delay" value="600" style="font-family:'JetBrains Mono',monospace">
-              <div style="font-size:11px;color:var(--muted);margin-top:6px">Recomendado: 500–1000ms para evitar rate limits</div>
+              <input type="text" id="opt-delay" value="700" style="font-family:'JetBrains Mono',monospace">
+              <div style="font-size:11px;color:var(--muted);margin-top:6px">Recomendado: 600–1000ms. Foros con etiquetas necesitan más tiempo.</div>
             </div>
           </div>
         </div>
@@ -532,17 +561,23 @@ function step4Submit() {
 
 // ── PASO 5 ──
 async function runCopy() {
-  const delay=parseInt(document.getElementById('opt-delay').value)||600;
-  const copyTopics=document.getElementById('opt-topics').checked;
-  const copyNsfw=document.getElementById('opt-nsfw').checked;
-  const copySlowmode=document.getElementById('opt-slowmode').checked;
-  const delExist=document.getElementById('opt-delete-existing').checked;
+  const delay       = parseInt(document.getElementById('opt-delay').value)||700;
+  const copyTopics  = document.getElementById('opt-topics').checked;
+  const copyNsfw    = document.getElementById('opt-nsfw').checked;
+  const copySlowmode= document.getElementById('opt-slowmode').checked;
+  const copyPos     = document.getElementById('opt-position').checked;
+  const copyVoice   = document.getElementById('opt-voice').checked;
+  const copyFGuidelines = document.getElementById('opt-forum-guidelines').checked;
+  const copyFTags   = document.getElementById('opt-forum-tags').checked;
+  const copyFLayout = document.getElementById('opt-forum-layout').checked;
+  const copyFReqTag = document.getElementById('opt-forum-require-tag').checked;
+  const delExist    = document.getElementById('opt-delete-existing').checked;
 
-  const sel=originChannels.filter(c=>selectedIds.has(c.id));
-  const cats=sel.filter(c=>c.type===4).sort((a,b)=>a.position-b.position);
-  const nonCats=sel.filter(c=>c.type!==4);
-  const total=cats.length+nonCats.length;
-  let done=0,errors=0,created=0;
+  const sel     = originChannels.filter(c=>selectedIds.has(c.id));
+  const cats    = sel.filter(c=>c.type===4).sort((a,b)=>a.position-b.position);
+  const nonCats = sel.filter(c=>c.type!==4);
+  const total   = cats.length + nonCats.length;
+  let done=0, errors=0, created=0, tagsCreated=0;
 
   document.getElementById('progress-sub').textContent=`${total} elementos a crear`;
   document.getElementById('progress-stats').innerHTML=`
@@ -550,6 +585,7 @@ async function runCopy() {
     <div class="stat-chip">Canales: <span class="val">${nonCats.length}</span></div>
     <div class="stat-chip">Total: <span class="val">${total}</span></div>`;
 
+  // ── Eliminar existentes ──
   if (delExist) {
     log('Eliminando canales existentes en destino...','warn');
     try {
@@ -567,50 +603,191 @@ async function runCopy() {
 
   const catMap={};
 
-  async function post(body) {
-    let r=await apiFetch(`/guilds/${destId}/channels`,{method:'POST',body:JSON.stringify(body)});
+  // ── Helper POST con retry en rate limit ──
+  async function post(path, body) {
+    let r=await apiFetch(path,{method:'POST',body:JSON.stringify(body)});
     if(r.status===429){
-      const d=await r.json();
-      const wait=(d.retry_after||1)*1000+300;
+      const d=await r.json().catch(()=>({}));
+      const wait=((d.retry_after||1)*1000)+400;
       log(`⏳ Rate limit, esperando ${Math.round(wait/1000)}s...`,'warn');
       await sleep(wait);
-      r=await apiFetch(`/guilds/${destId}/channels`,{method:'POST',body:JSON.stringify(body)});
+      r=await apiFetch(path,{method:'POST',body:JSON.stringify(body)});
     }
     return r;
   }
 
+  // ── Helper PATCH con retry ──
+  async function patch(path, body) {
+    let r=await apiFetch(path,{method:'PATCH',body:JSON.stringify(body)});
+    if(r.status===429){
+      const d=await r.json().catch(()=>({}));
+      const wait=((d.retry_after||1)*1000)+400;
+      await sleep(wait);
+      r=await apiFetch(path,{method:'PATCH',body:JSON.stringify(body)});
+    }
+    return r;
+  }
+
+  // ── Obtener detalles completos de canal (para foros con etiquetas) ──
+  async function getChannelDetails(chId) {
+    try {
+      const r=await apiFetch(`/channels/${chId}`);
+      if(r.ok) return await r.json();
+    } catch(e){}
+    return null;
+  }
+
+  // ── Construir body base según tipo ──
+  function buildChannelBody(ch, newParentId) {
+    const body={name:ch.name, type:ch.type};
+    if(newParentId) body.parent_id=newParentId;
+    if(copyPos) body.position=ch.position;
+    if(copyNsfw) body.nsfw=ch.nsfw||false;
+    if(copySlowmode&&ch.rate_limit_per_user) body.rate_limit_per_user=ch.rate_limit_per_user;
+
+    // Texto & Anuncios
+    if([0,5].includes(ch.type)){
+      if(copyTopics&&ch.topic) body.topic=ch.topic;
+    }
+
+    // Voz & Stage
+    if([2,13].includes(ch.type)){
+      if(copyVoice){
+        if(ch.bitrate) body.bitrate=ch.bitrate;
+        if(ch.user_limit) body.user_limit=ch.user_limit;
+      }
+      if(copyTopics&&ch.topic) body.topic=ch.topic; // stage tiene topic
+    }
+
+    // Foro & Media (type 15 & 16)
+    if([15,16].includes(ch.type)){
+      if(copyTopics&&ch.topic) body.topic=ch.topic;
+      if(copyFLayout&&ch.default_forum_layout!=null) body.default_forum_layout=ch.default_forum_layout;
+      if(copyFLayout&&ch.default_sort_order!=null) body.default_sort_order=ch.default_sort_order;
+      if(copyFReqTag&&ch.flags!=null) body.flags=ch.flags;
+      if(copyFGuidelines&&ch.default_thread_rate_limit_per_user!=null)
+        body.default_thread_rate_limit_per_user=ch.default_thread_rate_limit_per_user;
+    }
+
+    return body;
+  }
+
+  // ── Copiar etiquetas de foro al canal recién creado ──
+  async function copyForumTags(srcTags, newChId) {
+    if(!srcTags||srcTags.length===0) return;
+    log(`  🏷 Copiando ${srcTags.length} etiqueta(s)...`,'info');
+    for(const tag of srcTags){
+      await sleep(Math.round(delay*0.6));
+      const tagBody={name:tag.name, moderated:tag.moderated||false};
+      // emoji: puede ser unicode o emoji personalizado del servidor
+      if(tag.emoji_name&&!tag.emoji_id) tagBody.emoji_name=tag.emoji_name;
+      // emoji_id de servidor origen no funcionará en destino, lo omitimos
+      const r=await post(`/channels/${newChId}/forum-tags`,tagBody);
+      if(r.ok){ tagsCreated++; log(`    ✓ Tag: ${tag.emoji_name||''}${tag.name}`,'ok'); }
+      else{ const e=await r.json().catch(()=>({})); log(`    ✗ Tag: ${tag.name} — ${e.message||r.status}`,'err'); }
+    }
+  }
+
+  // ── Aplicar directivas de publicación (guidelines) via PATCH ──
+  async function applyGuidelines(ch, newChId) {
+    if(!copyFGuidelines) return;
+    // guidelines_channel_id apunta al canal de reglas, no aplica aquí
+    // Las "directivas de publicación" en foros son el campo `topic` (ya copiado en body)
+    // El campo específico es `default_reaction_emoji` y `available_tags` se maneja por tags
+    // Para el texto de guidelines usamos PATCH después de crear
+    if(ch.topic){
+      await sleep(Math.round(delay*0.5));
+      const r=await patch(`/channels/${newChId}`,{topic:ch.topic});
+      if(r.ok) log(`  📄 Directivas aplicadas`,'ok');
+    }
+  }
+
+  // ── Copiar emoji de reacción predeterminada del foro ──
+  async function applyDefaultReaction(ch, newChId) {
+    if(!ch.default_reaction_emoji) return;
+    const emoji=ch.default_reaction_emoji;
+    // Solo copiamos si es emoji unicode (emoji_id de otro servidor no funciona)
+    if(emoji.emoji_name&&!emoji.emoji_id){
+      await sleep(Math.round(delay*0.5));
+      const r=await patch(`/channels/${newChId}`,{default_reaction_emoji:{emoji_name:emoji.emoji_name,emoji_id:null}});
+      if(r.ok) log(`  ${emoji.emoji_name} Reacción predeterminada aplicada`,'ok');
+    }
+  }
+
+  // ═══════════════════════════════════
+  // 1. Crear categorías
+  // ═══════════════════════════════════
   for(const cat of cats){
     await sleep(delay);
     const body={name:cat.name,type:4};
-    if(document.getElementById('opt-position').checked) body.position=cat.position;
+    if(copyPos) body.position=cat.position;
     try{
-      const r=await post(body);
-      if(r.ok){const nc=await r.json();catMap[cat.id]=nc.id;log(`✓ 📁 ${cat.name}`,'ok');created++;}
-      else{const e=await r.json().catch(()=>({}));log(`✗ 📁 ${cat.name} (${r.status}) ${e.message||''}`,'err');errors++;}
+      const r=await post(`/guilds/${destId}/channels`,body);
+      if(r.ok){
+        const nc=await r.json();
+        catMap[cat.id]=nc.id;
+        log(`✓ 📁 ${cat.name}`,'ok');
+        created++;
+      } else {
+        const e=await r.json().catch(()=>({}));
+        log(`✗ 📁 ${cat.name} (${r.status}) ${e.message||''}`,'err');
+        errors++;
+      }
     }catch(e){log(`✗ ${cat.name} — ${e.message}`,'err');errors++;}
     done++; setProgress(done,total,`Categorías... (${done}/${total})`);
   }
 
+  // ═══════════════════════════════════
+  // 2. Crear canales
+  // ═══════════════════════════════════
   for(const ch of nonCats.sort((a,b)=>a.position-b.position)){
     await sleep(delay);
     const info=CH[ch.type]||{icon:'?',label:''};
-    const body={name:ch.name,type:ch.type};
-    if(ch.parent_id&&catMap[ch.parent_id]) body.parent_id=catMap[ch.parent_id];
-    if(copyTopics&&ch.topic) body.topic=ch.topic;
-    if(copyNsfw) body.nsfw=ch.nsfw||false;
-    if(copySlowmode&&ch.rate_limit_per_user) body.rate_limit_per_user=ch.rate_limit_per_user;
-    if(document.getElementById('opt-position').checked) body.position=ch.position;
-    if(ch.type===2){if(ch.bitrate)body.bitrate=ch.bitrate;if(ch.user_limit)body.user_limit=ch.user_limit;}
+    const newParentId=ch.parent_id&&catMap[ch.parent_id]?catMap[ch.parent_id]:undefined;
+
+    // Para foros obtenemos detalles completos (etiquetas no vienen en /guilds/:id/channels)
+    let chFull=ch;
+    if([15,16].includes(ch.type)&&(copyFTags||copyFGuidelines)){
+      log(`🔍 Obteniendo detalles de #${ch.name}...`,'info');
+      const det=await getChannelDetails(ch.id);
+      if(det) chFull=det;
+      await sleep(Math.round(delay*0.4));
+    }
+
+    const body=buildChannelBody(chFull,newParentId);
+
     try{
-      const r=await post(body);
-      if(r.ok){log(`✓ ${info.icon} #${ch.name} (${info.label})`,'ok');created++;}
-      else{const e=await r.json().catch(()=>({}));log(`✗ #${ch.name} (${r.status}) ${e.message||''}`,'err');errors++;}
+      const r=await post(`/guilds/${destId}/channels`,body);
+      if(r.ok){
+        const newCh=await r.json();
+        log(`✓ ${info.icon} #${ch.name} (${info.label})`,'ok');
+        created++;
+
+        // Post-create: etiquetas de foro
+        if([15,16].includes(ch.type)&&copyFTags&&chFull.available_tags?.length>0){
+          await copyForumTags(chFull.available_tags, newCh.id);
+        }
+
+        // Post-create: reacción predeterminada del foro
+        if([15,16].includes(ch.type)&&chFull.default_reaction_emoji){
+          await applyDefaultReaction(chFull, newCh.id);
+        }
+
+      } else {
+        const e=await r.json().catch(()=>({}));
+        log(`✗ #${ch.name} (${r.status}) ${e.message||''}`,'err');
+        errors++;
+      }
     }catch(e){log(`✗ #${ch.name} — ${e.message}`,'err');errors++;}
     done++; setProgress(done,total,`Canales... (${done}/${total})`);
   }
 
+  // ═══════════════════════════════════
+  // Fin
+  // ═══════════════════════════════════
   setProgress(total,total,'Completado');
-  log(`─── Fin: ${created} creados, ${errors} errores ───`,errors>0?'warn':'ok');
+  const tagMsg=tagsCreated>0?`, ${tagsCreated} etiquetas`:'';
+  log(`─── Fin: ${created} canales creados${tagMsg}, ${errors} errores ───`,errors>0?'warn':'ok');
 
   await sleep(700);
   document.getElementById('progress-card').classList.add('hidden');
@@ -618,7 +795,7 @@ async function runCopy() {
   const oName=allGuilds.find(g=>g.id===originId)?.name||originId;
   const dName=allGuilds.find(g=>g.id===destId)?.name||destId;
   document.getElementById('result-sub').innerHTML=
-    `Se crearon <strong>${created}</strong> elementos desde <strong>${oName}</strong> hacia <strong>${dName}</strong>.<br>`+
+    `Se crearon <strong>${created}</strong> canales${tagsCreated>0?` y <strong>${tagsCreated}</strong> etiquetas`:''} desde <strong>${oName}</strong> hacia <strong>${dName}</strong>.<br>`+
     (errors>0?`<span style="color:var(--red)">${errors} errores — revisa el log</span>`:'¡Sin errores! 🎉');
 }
 
